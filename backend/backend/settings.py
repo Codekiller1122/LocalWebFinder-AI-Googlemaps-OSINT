@@ -1,0 +1,42 @@
+import os
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY','change-me')
+DEBUG = os.environ.get('DEBUG','1') == '1'
+ALLOWED_HOSTS = ['*']
+
+INSTALLED_APPS = [
+    'django.contrib.admin','django.contrib.auth','django.contrib.contenttypes',
+    'django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles',
+    'rest_framework','finder',
+]
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'backend.urls'
+TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR / 'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.debug','django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
+WSGI_APPLICATION = 'backend.wsgi.application'
+
+DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3','NAME': BASE_DIR / 'db.sqlite3'}}
+
+AUTH_PASSWORD_VALIDATORS = []
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'UTC'
+USE_I18N = True
+USE_TZ = True
+STATIC_URL = '/static/'
+
+REST_FRAMEWORK = {'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],}
+
+# Integration keys (set in env)
+GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY','')
+TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID','')
+TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN','')
+TWILIO_PHONE_NUMBER = os.environ.get('TWILIO_PHONE_NUMBER','')
+PUBLIC_BASE_URL = os.environ.get('PUBLIC_BASE_URL','http://localhost:8000')
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY','')
